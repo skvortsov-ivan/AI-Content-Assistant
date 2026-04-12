@@ -145,7 +145,5 @@ namespace AI_Content_Assistant.Controllers
             await _contentService.DeleteAsync(id);
             return NoContent();
         }
-
-
     }
 }
