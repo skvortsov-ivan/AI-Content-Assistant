@@ -1,22 +1,67 @@
+using AI_Content_Assistant.Clients;
+using AI_Content_Assistant.Data;
+using AI_Content_Assistant.Extensions;
+using AI_Content_Assistant.Filters;
+using AI_Content_Assistant.Services;
+using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
+using System.Reflection;
+
+
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+// Controllers + Swagger
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    var xmlFilename = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFilename);
+    options.IncludeXmlComments(xmlPath);
+});
+
+
+// Services
+builder.Services.AddScoped<IAiContentService, AiContentService>();
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    options.UseInMemoryDatabase("AiContentDb");
+});
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<ExecutionTimeFilter>();
+});
+
+
+// Typed HttpClient for calling Service B
+builder.Services.AddHttpClient<LlmProxyClient>(client =>
+{
+    client.BaseAddress = new Uri("https://localhost:7013/"); // Service B HTTPS port
+});
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+app.UseCustomExceptionHandling();
+
+// Swagger
+//app.UseSwagger();
+//app.UseSwaggerUI();
+
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    // Generate OpenAPI JSON
+    app.UseSwagger(options =>
+    {
+        options.RouteTemplate = "openapi/{documentName}.json";
+    });
+
+    // Enable Scalar UI
+    app.MapScalarApiReference();
 }
 
-app.UseHttpsRedirection();
 
-app.UseAuthorization();
+app.UseHttpsRedirection();
 
 app.MapControllers();
 
