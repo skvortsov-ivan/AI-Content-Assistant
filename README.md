@@ -4,7 +4,7 @@ This repository contains two ASP.NET Core Web API projects that work together. S
 
 ## How to run both projects locally:
 
-Open the solution in Visual Studio or VS Code. Make sure both ServiceA and ServiceB are visible in the solution. In Visual Studio, right‑click the solution, choose “Set Startup Projects…”, select “Multiple startup projects”, and set both ServiceA and ServiceB to “Start”. In VS Code, open two terminals and run “dotnet run” inside each project folder. Service A usually runs on https://localhost:5001 and Service B on https://localhost:6001. You can open Scalar for Service A at https://localhost:5001/scalar/v1.
+Open the solution in Visual Studio or VS Code. Make sure both ServiceA and ServiceB are visible in the solution. In Visual Studio, right‑click the solution, choose “Set Startup Projects…”, select “Multiple startup projects”, and set both ServiceA and ServiceB to “Start”. In VS Code, open two terminals and run “dotnet run” inside each project folder. Service A usually runs on https://localhost:7268 and Service B on https://localhost:7013. You can open Scalar for Service A at https://localhost:5001/scalar/v1.
 
 ## Setting up User Secrets (required):
 
